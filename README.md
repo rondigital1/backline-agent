@@ -17,6 +17,8 @@ pnpm lint
 
 `pnpm install` is the workspace install command. The root package intentionally does not define an `install` lifecycle script, because that would run during dependency installation.
 
+Copy values from `.env.example` into a local `.env` file when an app needs runtime configuration. The config package validates environment variables with Zod and exposes typed config through `@events-ticket-agent/config`.
+
 ## Repository Structure
 
 ```text
@@ -40,11 +42,10 @@ docs/
 
 - `pnpm dev` runs app-level dev placeholders.
 - `pnpm typecheck` runs the TypeScript project-reference build.
-- `pnpm test` runs package test scripts when they exist; this skeleton currently has no tests.
+- `pnpm test` runs package test scripts when they exist.
 - `pnpm lint` runs package lint scripts when they exist; this skeleton currently has no lint tool configured.
 - `pnpm clean` removes generated package build output when package clean scripts exist.
 
 ## Current Scope
 
-This repository currently contains only package boundaries, TypeScript configuration, placeholder package exports, and documentation. It does not include provider clients, OAuth, AI dependencies, prompts, recommendation logic, database schemas, queues, notifications, or deployment configuration.
-
+This repository currently contains package boundaries, TypeScript configuration, placeholder package exports, typed configuration loading, and documentation. It does not include provider clients, OAuth, AI dependencies, prompts, recommendation logic, database schemas, queues, notifications, or deployment configuration.

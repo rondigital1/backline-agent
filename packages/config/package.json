@@ -10,7 +10,10 @@
     }
   },
   "scripts": {
+    "test": "tsc -b && node --test \"dist/**/*.test.js\"",
     "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
   }
 }
-
