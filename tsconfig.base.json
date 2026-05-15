@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "baseUrl": ".",
+    "paths": {
+      "@events-ticket-agent/agent": ["packages/agent/src/index.ts"],
+      "@events-ticket-agent/config": ["packages/config/src/index.ts"],
+      "@events-ticket-agent/db": ["packages/db/src/index.ts"],
+      "@events-ticket-agent/evals": ["packages/evals/src/index.ts"],
+      "@events-ticket-agent/observability": ["packages/observability/src/index.ts"],
+      "@events-ticket-agent/providers": ["packages/providers/src/index.ts"],
+      "@events-ticket-agent/schemas": ["packages/schemas/src/index.ts"],
+      "@events-ticket-agent/shared": ["packages/shared/src/index.ts"]
+    }
+  }
+}
+

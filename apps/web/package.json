@@ -1,0 +1,21 @@
+{
+  "name": "@events-ticket-agent/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "dev": "node -e \"console.log('web app dev server is not configured yet')\"",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@events-ticket-agent/config": "workspace:*",
+    "@events-ticket-agent/shared": "workspace:*"
+  }
+}
+
