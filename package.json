@@ -14,10 +14,15 @@
   ],
   "scripts": {
     "dev": "pnpm -r --parallel --filter './apps/*' --if-present dev",
-    "typecheck": "tsc -b --pretty",
+    "typecheck": "pnpm db:generate && tsc -b --pretty",
     "test": "pnpm -r --if-present test",
     "lint": "pnpm -r --if-present lint",
-    "clean": "pnpm -r --if-present clean"
+    "clean": "pnpm -r --if-present clean",
+    "db:generate": "pnpm --filter @events-ticket-agent/db db:generate",
+    "db:migrate": "pnpm --filter @events-ticket-agent/db db:migrate",
+    "db:deploy": "pnpm --filter @events-ticket-agent/db db:deploy",
+    "db:studio": "pnpm --filter @events-ticket-agent/db db:studio",
+    "db:validate": "pnpm --filter @events-ticket-agent/db db:validate"
   },
   "devDependencies": {
     "@types/node": "^22.19.19",

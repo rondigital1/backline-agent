@@ -46,6 +46,8 @@ export interface WorkerConfig {
 
 export interface DatabaseConfig {
   readonly url: SensitiveString | undefined;
+  readonly migrationUrl: SensitiveString | undefined;
+  readonly directUrl: SensitiveString | undefined;
   readonly sslMode: (typeof databaseSslModes)[number];
 }
 
@@ -163,6 +165,8 @@ const environmentSchema = z.object({
   WORKER_ENABLED: booleanFromEnv(false),
   WORKER_CONCURRENCY: numberFromEnv(1),
   DATABASE_URL: optionalSensitiveUrl,
+  MIGRATION_DATABASE_URL: optionalSensitiveUrl,
+  DIRECT_URL: optionalSensitiveUrl,
   DATABASE_SSL_MODE: z.preprocess(
     emptyStringToUndefined,
     z.enum(databaseSslModes).default("prefer")
@@ -224,6 +228,8 @@ export const loadConfig = (
     },
     database: {
       url: env.DATABASE_URL,
+      migrationUrl: env.MIGRATION_DATABASE_URL,
+      directUrl: env.DIRECT_URL,
       sslMode: env.DATABASE_SSL_MODE
     },
     providers: {
@@ -267,4 +273,3 @@ const toConfigIssues = (issues: readonly z.core.$ZodIssue[]): ConfigIssue[] => {
 
   return configIssues;
 };
-

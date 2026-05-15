@@ -12,6 +12,8 @@ const validEnvironment = {
   WORKER_ENABLED: "true",
   WORKER_CONCURRENCY: "2",
   DATABASE_URL: "postgres://user:password@localhost:5432/events",
+  MIGRATION_DATABASE_URL: "postgres://user:password@localhost:5432/events_migrate",
+  DIRECT_URL: "postgres://user:password@localhost:5432/events_direct",
   DATABASE_SSL_MODE: "require",
   TICKETMASTER_API_KEY: "ticketmaster-placeholder",
   SPOTIFY_CLIENT_ID: "spotify-client-id-placeholder",
@@ -37,6 +39,14 @@ test("loads valid environment config", () => {
   assert.equal(
     config.database.url,
     "postgres://user:password@localhost:5432/events"
+  );
+  assert.equal(
+    config.database.migrationUrl,
+    "postgres://user:password@localhost:5432/events_migrate"
+  );
+  assert.equal(
+    config.database.directUrl,
+    "postgres://user:password@localhost:5432/events_direct"
   );
   assert.equal(config.database.sslMode, "require");
   assert.equal(config.providers.ticketmasterApiKey, "ticketmaster-placeholder");
@@ -100,6 +110,8 @@ test("uses safe defaults for optional runtime settings", () => {
   assert.equal(config.worker.enabled, false);
   assert.equal(config.worker.concurrency, 1);
   assert.equal(config.database.url, undefined);
+  assert.equal(config.database.migrationUrl, undefined);
+  assert.equal(config.database.directUrl, undefined);
   assert.equal(config.database.sslMode, "prefer");
   assert.equal(config.ai.provider, "none");
   assert.equal(config.observability.logLevel, "info");
@@ -120,4 +132,3 @@ test("does not include secret values in validation errors", () => {
     }
   );
 });
-

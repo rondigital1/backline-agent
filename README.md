@@ -36,6 +36,7 @@ packages/
   shared/        Small cross-package utilities.
 docs/
   architecture.md
+  database.md
 ```
 
 ## Scripts
@@ -45,7 +46,11 @@ docs/
 - `pnpm test` runs package test scripts when they exist.
 - `pnpm lint` runs package lint scripts when they exist; this skeleton currently has no lint tool configured.
 - `pnpm clean` removes generated package build output when package clean scripts exist.
+- `pnpm db:generate` generates the Prisma Client.
+- `pnpm db:migrate` creates and applies local Prisma migrations.
+- `pnpm db:deploy` applies committed migrations to a Postgres target.
+- `pnpm db:studio` opens Prisma Studio.
 
 ## Current Scope
 
-This repository currently contains package boundaries, TypeScript configuration, placeholder package exports, typed configuration loading, and documentation. It does not include provider clients, OAuth, AI dependencies, prompts, recommendation logic, database schemas, queues, notifications, or deployment configuration.
+This repository currently contains package boundaries, TypeScript configuration, placeholder package exports, typed configuration loading, initial Prisma/Postgres database tooling, and documentation. It does not include provider clients, OAuth, AI dependencies, prompts, recommendation logic, queues, notifications, or deployment configuration.

@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model ArtistProfile {
+  id                 String                   @id @default(cuid())
+  displayName        String                   @map("display_name")
+  normalizedName     String                   @map("normalized_name")
+  sortName           String?                  @map("sort_name")
+  primaryImageUrl    String?                  @map("primary_image_url") @db.Text
+  genres             String[]                 @default([])
+  popularityScore    Int?                     @map("popularity_score")
+  metadata           Json?
+  createdAt          DateTime                 @default(now()) @map("created_at")
+  updatedAt          DateTime                 @updatedAt @map("updated_at")
+  deletedAt          DateTime?                @map("deleted_at")
+  externalIdentities ArtistExternalIdentity[]
+
+  @@index([displayName], map: "artist_profiles_display_name_idx")
+  @@index([normalizedName], map: "artist_profiles_normalized_name_idx")
+  @@index([deletedAt], map: "artist_profiles_deleted_at_idx")
+  @@map("artist_profiles")
+}
+
+model ArtistExternalIdentity {
+  id              String        @id @default(cuid())
+  artistProfileId String        @map("artist_profile_id")
+  provider        String
+  externalId      String        @map("external_id")
+  externalUrl     String?       @map("external_url") @db.Text
+  rawProviderData Json?         @map("raw_provider_data")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  artistProfile   ArtistProfile @relation(fields: [artistProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, externalId], map: "artist_external_identities_provider_external_id_key")
+  @@index([artistProfileId], map: "artist_external_identities_artist_profile_id_idx")
+  @@index([provider], map: "artist_external_identities_provider_idx")
+  @@map("artist_external_identities")
+}

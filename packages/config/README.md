@@ -15,7 +15,7 @@ const config = loadConfig(process.env);
 - `runtime`: app name, `APP_ENV`, `NODE_ENV`, and production flag.
 - `web`: web app URL and port placeholders.
 - `worker`: worker enablement and concurrency placeholders.
-- `database`: database URL and SSL-mode placeholders.
+- `database`: runtime database URL, migration/direct URL placeholders, and SSL-mode placeholder.
 - `providers`: future event and user-interest provider credentials.
 - `ai`: future model provider placeholders.
 - `observability`: log level and future telemetry placeholders.
